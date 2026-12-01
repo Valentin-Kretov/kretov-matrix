@@ -1,150 +1,227 @@
 # Can one center distinguish where two axes are active?
 
-## Fixed preparation and target
+## Question
 
-The cell has one observer at the center and 13 unoriented axes.
+The 0–26–27 cell has one observer at the center and 13 axes.
+Each axis consists of two opposite shell sites. This test asks
+whether the placement of two active axes can affect the next
+center phase under the symmetries already used in the model.
+
+The result depends on which relations the update preserves.
+Ternary point-line incidence gives one placement class.
+Preserving the cubic shell structure gives nine.
+
+## Fixed preparation and readout
+
 Set the previous and current center phases to zero. Select two
 distinct axes and set both endpoints of each to `+`. Leave the
-other 22 shell phases at zero. The measured target is the center
-phase at the next tick.
+other 22 shell phases at zero. The target is the center phase
+at the next tick.
 
-There are 78 unordered choices of two axes. Every preparation has
-the same memory, the same four positive endpoints, and the same
-two positive axis proposals. Only their placement varies.
+There are $\binom{13}{2}=78$ unordered placements. Each has the
+same four positive endpoints, the same center memory, and the same
+two positive axis proposals. Only the positions of the active
+axes vary.
 
-This test asks which placements a symmetry-preserving update is
-allowed to distinguish. It does not assign physical constants to
-sites or assume an update law for the full cell.
+The calculation determines which placements a symmetric update
+may distinguish. It does not choose the update or predict its
+output trit.
 
-## Test 1. Retain the ternary points, lines, and center
+## Test 1. Preserve ternary points, lines, and the center
 
-Use the periodic cell over the field of three elements. Its axes
-are the 13 one-dimensional subspaces of the three-dimensional
-ternary vector space. Each axis contains the center and two
-opposite nonzero points.
+Represent the periodic cell by the vector space $\mathbb F_3^3$.
+Each of its 13 axes is a one-dimensional subspace containing
+the center and two nonzero points. A vector and its negative
+specify the same axis.
 
-Any two distinct axes admit linearly independent representatives.
-Extend these representatives to a basis. Do the same for any
-second pair. The invertible map taking the first basis to the
-second preserves the center, all lines, all incidences, and the
-pairing of opposite sites. It takes the first preparation to the
-second.
+Choose one representative on each of two distinct axes. They
+are linearly independent and can be extended to a basis. Do the
+same for any target pair of axes. The map taking the first basis
+to the second is invertible. It preserves the center, all lines,
+and membership of points in lines. It carries the first
+preparation to the second.
 
-Therefore all 78 placements belong to one symmetry class. A
-scalar center response that uses only these relations must be the
-same on every placement. The argument does not require the phase
-update itself to be linear: the linear map here relabels space.
+Therefore **all 78 placements belong to one class** under these
+spatial relabelings. A scalar response that preserves these
+relabelings must give the same answer for all 78. The argument
+places no linearity requirement on the phase dynamics: the linear
+map acts on the site labels.
 
-As an independent check, enumeration of all 11,232 invertible
-ternary matrices mapped a fixed pair onto each of the 78 target
-pairs exactly 144 times.
+The finite check below enumerates all 11,232 invertible ternary
+matrices. Each target pair occurs exactly 144 times as the image
+of a fixed reference pair.
 
-## Test 2. Also retain the cubic shell structure
+## Test 2. Preserve the cubic shell structure
 
-Now preserve the distinction between poles at face centers,
-edge midpoints, and vertices. There are 3 face axes, 6 edge axes,
-and 4 vertex axes. The 48 signed coordinate permutations are
-the full symmetries of this cube with its center fixed.
+Now require a relabeling to preserve the cube. Its 13 axes consist
+of 3 face axes, 6 edge axes, and 4 vertex axes. Applying all 48
+signed coordinate permutations gives exactly nine classes.
 
-Enumerating the images of every pair gives the following classes.
-The direction examples use signed integer representatives.
-Reversing either representative leaves the axis unchanged.
+The table gives one representative of each class. Reversing either
+vector leaves its axis unchanged.
 
 | Axis types | Representative pair | Placements |
 |---|---|---:|
-| Face, face | (1,0,0) and (0,1,0) | 3 |
-| Face, edge | (1,0,0) and (0,1,1) | 6 |
-| Face, edge | (1,0,0) and (1,1,0) | 12 |
-| Face, vertex | (1,0,0) and (1,1,1) | 12 |
-| Edge, edge | (1,1,0) and (1,−1,0) | 3 |
-| Edge, edge | (1,1,0) and (1,0,1) | 12 |
-| Edge, vertex | (1,1,0) and (1,−1,1) | 12 |
-| Edge, vertex | (1,1,0) and (1,1,1) | 12 |
-| Vertex, vertex | (1,1,1) and (1,1,−1) | 6 |
+| Face, face | `(1,0,0)` and `(0,1,0)` | 3 |
+| Face, edge | `(1,0,0)` and `(0,1,1)` | 6 |
+| Face, edge | `(1,0,0)` and `(1,1,0)` | 12 |
+| Face, vertex | `(1,0,0)` and `(1,1,1)` | 12 |
+| Edge, edge | `(1,1,0)` and `(1,-1,0)` | 3 |
+| Edge, edge | `(1,1,0)` and `(1,0,1)` | 12 |
+| Edge, vertex | `(1,1,0)` and `(1,-1,1)` | 12 |
+| Edge, vertex | `(1,1,0)` and `(1,1,1)` | 12 |
+| Vertex, vertex | `(1,1,1)` and `(1,1,-1)` | 6 |
 | **Total** | | **78** |
 
-There is a direct count independent of matrix enumeration.
-For example, each face axis has two edge axes with no shared
-coordinate direction and four edge axes with a shared direction.
-This gives 6 and 12 face–edge placements. Each edge axis likewise
-has one other edge axis with the same two coordinate positions,
-giving three unordered pairs of that kind. The remaining twelve
-edge–edge pairs use different coordinate positions.
+For example, fix the face axis `(1,0,0)`. Two edge axes have zero
+first coordinate; four have a nonzero first coordinate. Repeating
+this count for all three face axes gives the two face–edge classes
+of sizes 6 and 12. This distinction can be made from coordinate
+incidence without measuring an angle.
 
-The coordinates in the table identify finite symmetry classes.
-No Euclidean angle or length enters the phase update.
+## What one observer can infer
 
-## What the central reading can establish
+Under cubic symmetry, specifying the response for one representative
+per class covers all 78 preparations. Nine classes means nine cases
+to test. It does not require nine different responses: the next
+center phase has only three possible values.
 
-Under cubic symmetry, the four-site experiment can have at most
-nine placement-dependent responses to specify, one per class.
-Each individual next-phase reading still has just three possible
-values. Consequently, a single reading cannot identify all nine
-geometric classes. The distinct classes need not give different
-responses at all.
+The two candidate updates in
+[the thirteen-axis compatibility test](thirteen-axis-update-compatibility.md)
+depend only on the counts of positive and negative proposals. Both
+therefore treat all 78 placements identically, yet they predict
+opposite signs for this preparation. Placement symmetry alone
+cannot choose between them.
 
-Changing every `+` preparation to `−` supplies a polarity check:
-a sign-reversal-symmetric rule must reverse its answer. The
-positive pair preparation alone does not determine that answer.
-Both candidate updates in the previous note pass the placement
-symmetries because both ignore placement. They still disagree on
-the next phase.
+Reversing every prepared sign gives a separate check. Any update
+that preserves polarity reversal must reverse its predicted center
+phase. An assertion that two cube-equivalent placements respond
+differently requires an additional observable, such as a retained
+directional phase relation from a previous tick.
 
-A proposal that two cubic-equivalent placements behave differently
-must name the additional observable that distinguishes them.
-A site-specific coupling or an oriented memory carried from a
-previous tick could do so. Their presence and physical values
-would need independent justification.
+## Reproduction
 
-## Reproduction of the cubic classification
-
-Python 3, standard library. The test forms each orbit explicitly.
-It also checks an independent signature built from the numbers of
-nonzero coordinates and the absolute integer dot product. The
-signature is used only to verify the orbit partition.
+Run the following code with Python 3. It uses only the standard
+library. The first calculation checks the ternary incidence result.
+The second independently forms the cubic orbits and verifies all
+nine class sizes.
 
 ```python
+from collections import Counter
 from itertools import combinations, permutations, product
 
 
-def canonical(vector):
-    first = next(value for value in vector if value)
-    return vector if first > 0 else tuple(-value for value in vector)
+def ternary_axis(vector):
+    """Identify a nonzero ternary vector with its negative."""
+    opposite = tuple((-value) % 3 for value in vector)
+    return min(vector, opposite)
+
+
+def determinant(a, b, c):
+    """Return the determinant of three columns modulo three."""
+    return (
+        a[0] * (b[1] * c[2] - b[2] * c[1])
+        - a[1] * (b[0] * c[2] - b[2] * c[0])
+        + a[2] * (b[0] * c[1] - b[1] * c[0])
+    ) % 3
+
+
+def check_ternary_incidence():
+    vectors = list(product(range(3), repeat=3))
+    images = Counter()
+
+    for a, b, c in product(vectors, repeat=3):
+        if determinant(a, b, c) == 0:
+            continue
+        # The first two columns are the images of two reference axes.
+        pair = tuple(sorted((ternary_axis(a), ternary_axis(b))))
+        images[pair] += 1
+
+    assert sum(images.values()) == 11232
+    assert len(images) == 78
+    assert set(images.values()) == {144}
+    print("Ternary incidence: 1 class containing 78 placements.")
+
+
+def cubic_axis(vector):
+    """Use the representative with positive first nonzero entry."""
+    first = next(value for value in vector if value != 0)
+    if first > 0:
+        return vector
+    return tuple(-value for value in vector)
 
 
 def pair_signature(pair):
+    """Record the two axis types and their unsigned overlap."""
     a, b = pair
-    types = sorted(sum(value != 0 for value in v) for v in pair)
+    types = sorted(sum(value != 0 for value in axis) for axis in pair)
     overlap = abs(sum(x * y for x, y in zip(a, b)))
-    return (*types, overlap)
+    return types[0], types[1], overlap
 
 
-axes = sorted({
-    canonical(v)
-    for v in product((-1, 0, 1), repeat=3)
-    if any(v)
-})
-pairs = set(combinations(axes, 2))
-unseen = pairs.copy()
-counts = {}
+def check_cubic_structure():
+    axes = sorted({
+        cubic_axis(vector)
+        for vector in product((-1, 0, 1), repeat=3)
+        if any(vector)
+    })
+    pairs = set(combinations(axes, 2))
+    unseen = pairs.copy()
+    counts = {}
 
-while unseen:
-    pair = next(iter(unseen))
-    orbit = set()
-    for order in permutations(range(3)):
-        for signs in product((-1, 1), repeat=3):
-            image = [
-                canonical(tuple(signs[i] * v[order[i]] for i in range(3)))
-                for v in pair
-            ]
-            orbit.add(tuple(sorted(image)))
+    while unseen:
+        pair = min(unseen)
+        orbit = set()
 
-    signature = pair_signature(pair)
-    assert orbit == {q for q in pairs if pair_signature(q) == signature}
-    assert orbit <= unseen
-    counts[signature] = len(orbit)
-    unseen -= orbit
+        for order in permutations(range(3)):
+            for signs in product((-1, 1), repeat=3):
+                image = []
+                for axis in pair:
+                    transformed = tuple(
+                        signs[i] * axis[order[i]] for i in range(3)
+                    )
+                    image.append(cubic_axis(transformed))
+                orbit.add(tuple(sorted(image)))
 
-assert len(axes) == 13 and len(pairs) == 78
-assert sorted(counts.values()) == [3, 3, 6, 6, 12, 12, 12, 12, 12]
-print("Cubic placement classes:", sorted(counts.items()))
+        signature = pair_signature(pair)
+        signature_class = {
+            candidate for candidate in pairs
+            if pair_signature(candidate) == signature
+        }
+        assert orbit == signature_class
+        assert orbit <= unseen
+        counts[signature] = len(orbit)
+        unseen -= orbit
+
+    expected = {
+        (1, 1, 0): 3,
+        (1, 2, 0): 6,
+        (1, 2, 1): 12,
+        (1, 3, 1): 12,
+        (2, 2, 0): 3,
+        (2, 2, 1): 12,
+        (2, 3, 0): 12,
+        (2, 3, 2): 12,
+        (3, 3, 1): 6,
+    }
+    assert len(axes) == 13
+    assert len(pairs) == 78
+    assert counts == expected
+    print("Cubic structure: 9 classes containing 78 placements.")
+
+
+if __name__ == "__main__":
+    check_ternary_incidence()
+    check_cubic_structure()
+```
+
+## Next test
+
+Keep the current four-site preparation and both center phases
+fixed. Vary only the preceding shell configuration. Specify which
+relation from that earlier configuration the one observer retains.
+
+Then repeat the symmetry test with that retained relation included.
+If it separates two formerly equivalent placements, identify the
+smallest sufficient record. If it does not, those placements remain
+indistinguishable under the stated memory and symmetry assumptions.
