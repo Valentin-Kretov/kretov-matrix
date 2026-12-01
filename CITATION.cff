@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite this release."
+title: "Kretov Matrix 0–26–27: Ternary Observation and Phase Dynamics"
+type: software
+authors:
+  - family-names: "Kretov"
+    given-names: "Valentin"
+version: "0.1.0"
+license: MIT
+repository-code: "https://github.com/Valentin-Kretov/kretov-matrix"
+abstract: >-
+  Research software and mathematical notes on what a single internal
+  observer can reconstruct in a ternary phase medium. The release
+  includes finite-cell reconstruction results, exhaustive tests of
+  phase dynamics and memory on a ring, counterexamples, and an audit
+  of a proposed inverse fine-structure constant formula.
+keywords:
+  - balanced ternary
+  - discrete dynamical systems
+  - observability
+  - phase dynamics
+  - reproducible research
